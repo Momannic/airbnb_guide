@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brisbane Guest Guide</title>
+  <meta name="description" content="A practical Brisbane guest guide for Airbnb visitors staying near Eight Mile Plains." />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1b2430;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eaf2ff;
+      --accent: #0f172a;
+      --good: #0f766e;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(29,78,216,0.09), transparent 24%),
+        linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+      line-height: 1.65;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 28px 0 22px;
+    }
+
+    .hero-card {
+      background:
+        linear-gradient(135deg, rgba(29,78,216,0.98), rgba(30,64,175,0.92)),
+        #1d4ed8;
+      color: white;
+      border-radius: 28px;
+      padding: 34px 32px 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -60px -60px auto;
+      width: 220px;
+      height: 220px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    h1, h2, h3 { margin: 0; line-height: 1.15; }
+    h1 {
+      margin-top: 16px;
+      font-size: clamp(2rem, 5vw, 3.7rem);
+      max-width: 10ch;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-sub {
+      margin: 14px 0 0;
+      max-width: 760px;
+      color: rgba(255,255,255,0.92);
+      font-size: 1.05rem;
+    }
+
+    .hero-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-stat {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 18px;
+      padding: 16px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-stat span {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.86);
+    }
+
+    .nav-shell {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(245,247,251,0.82);
+      border-bottom: 1px solid rgba(226,232,240,0.9);
+    }
+
+    .topnav {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 14px 0;
+      scrollbar-width: none;
+    }
+    .topnav::-webkit-scrollbar { display: none; }
+
+    .topnav a {
+      white-space: nowrap;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: white;
+      border: 1px solid var(--line);
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(15,23,42,.03);
+    }
+
+    main {
+      padding: 28px 0 70px;
+    }
+
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-head p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid.cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 8px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-radius: 999px;
+    }
+
+    ul.clean {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    ul.clean li {
+      position: relative;
+      padding-left: 18px;
+      margin: 9px 0;
+      color: #334155;
+    }
+
+    ul.clean li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .mini-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .place-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .place-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      border: 1px solid #dbeafe;
+      flex: 0 0 auto;
+    }
+
+    .place-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid var(--line);
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .transport-box {
+      border: 1px dashed #bfdbfe;
+      background: linear-gradient(180deg, #f8fbff 0%, #f2f7ff 100%);
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 16px;
+    }
+
+    .food-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      background: #fff;
+    }
+
+    .food-card h3 { margin-bottom: 12px; }
+
+    .footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .cta {
+      margin-top: 28px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta p {
+      margin: 8px 0 0;
+      color: rgba(255,255,255,0.82);
+    }
+
+    @media (max-width: 980px) {
+      .grid.cards-3,
+      .grid.cards-2,
+      .food-grid,
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-card { padding: 24px 20px; border-radius: 22px; }
+      .card { padding: 18px; border-radius: 18px; }
+      .section-title { font-size: 1.45rem; }
+      .topnav a { font-size: 0.9rem; padding: 9px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <div class="eyebrow">Brisbane Guest Guide · Eight Mile Plains</div>
+        <h1>Stay smarter in Brisbane</h1>
+        <p class="hero-sub">
+          A clean, practical guide for guests staying near Eight Mile Plains — where to eat, what to see, and the easiest ways to get around without wasting time.
+        </p>
+        <div class="hero-grid">
+          <div class="hero-stat">
+            <strong>Best nearby food</strong>
+            <span>Sunnybank &amp; Market Square for easy, reliable dining.</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Best first-day plan</strong>
+            <span>South Bank, QAGOMA, then dinner at Howard Smith Wharves.</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Best transport hub</strong>
+            <span>Eight Mile Plains Bus Station for city access.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-shell">
+    <div class="wrap">
+      <nav class="topnav" aria-label="Quick navigation">
+        <a href="#quick-picks">Quick Picks</a>
+        <a href="#transport">Getting Around</a>
+        <a href="#places">Places to Visit</a>
+        <a href="#food">Food Guide</a>
+        <a href="#guest-notes">Guest Notes</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <div class="wrap">
+      <section class="section" id="quick-picks">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Quick picks</h2>
+            <p>These are the safest recommendations if guests ask where they should start.</p>
+          </div>
+        </div>
+        <div class="grid cards-3">
+          <article class="card">
+            <div class="pill">First time in Brisbane</div>
+            <ul class="clean">
+              <li>South Bank + Streets Beach + QAGOMA</li>
+              <li>Howard Smith Wharves for dinner and river views</li>
+              <li>Kangaroo Point Cliffs for sunset</li>
+              <li>Mt Coot-tha Lookout for city views</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="pill">Most convenient nearby</div>
+            <ul class="clean">
+              <li>Sunnybank / Market Square for Asian food</li>
+              <li>South Bank for a half-day or full-day outing</li>
+              <li>CBD / Fortitude Valley for dinner and nightlife</li>
+              <li>Lone Pine Koala Sanctuary for families</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="pill">Fast recommendation</div>
+            <p style="margin:0; color:#334155;">If someone asks for just one easy answer:</p>
+            <ul class="clean">
+              <li><strong>Food:</strong> Sunnybank / Market Square</li>
+              <li><strong>Sightseeing:</strong> South Bank</li>
+              <li><strong>Sunset:</strong> Kangaroo Point Cliffs</li>
+              <li><strong>Best city view:</strong> Mt Coot-tha</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="transport">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Getting around from Eight Mile Plains</h2>
+            <p>These times are general estimates and can shift with peak traffic, but they are good enough for guests planning their day.</p>
+          </div>
+        </div>
+        <div class="grid cards-2">
+          <article class="card transport-box">
+            <h3>Best public transport option</h3>
+            <p style="margin:0; color:#334155;">
+              The most useful nearby hub is <strong>Eight Mile Plains Bus Station</strong>. It is the simplest option for getting into <strong>South Bank</strong>, <strong>Brisbane City</strong>, and nearby inner-city areas.
+            </p>
+            <ul class="clean">
+              <li>For <strong>South Bank / Cultural Centre</strong>: take a city-bound bus from Eight Mile Plains Bus Station.</li>
+              <li>For <strong>Brisbane CBD</strong>: the busway is usually the easiest choice.</li>
+              <li>For <strong>Fortitude Valley / New Farm / Teneriffe</strong>: bus into the city first, then transfer or use rideshare.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Best if you have a car</h3>
+            <ul class="clean">
+              <li><strong>Sunnybank / Market Square:</strong> around 10–15 min</li>
+              <li><strong>South Bank / QAGOMA:</strong> around 20–25 min</li>
+              <li><strong>Brisbane CBD / City Hall:</strong> around 20–30 min</li>
+              <li><strong>Howard Smith Wharves / Fortitude Valley:</strong> around 25–30 min</li>
+              <li><strong>Mt Coot-tha Lookout:</strong> around 25–30 min</li>
+              <li><strong>Lone Pine Koala Sanctuary:</strong> around 25–35 min</li>
+              <li><strong>Eat Street Northshore:</strong> around 30–35 min</li>
+            </ul>
+            <p class="mini-note">For evening dining in the CBD, Fortitude Valley, Howard Smith Wharves, or South Bank, rideshare is often easier than dealing with parking.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="places">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Places to visit</h2>
+            <p>No fluff. These are the places that are actually worth recommending repeatedly to guests.</p>
+          </div>
+        </div>
+        <div class="grid cards-2">
+          <article class="card place-card">
+            <div class="place-badge">01</div>
+            <div>
+              <h3>Sunnybank / Market Square</h3>
+              <div class="place-meta">
+                <span class="tag">10–15 min drive</span>
+                <span class="tag">Food district</span>
+              </div>
+              <p style="margin:0; color:#334155;">Best nearby area for Asian food, casual dining, desserts, and late-night options.</p>
+            </div>
+          </article>
+          <article class="card place-card">
+            <div class="place-badge">02</div>
+            <div>
+              <h3>South Bank Parklands + Streets Beach</h3>
+              <div class="place-meta">
+                <span class="tag">20–25 min drive</span>
+                <span class="tag">Half-day trip</span>
+              </div>
+              <p style="margin:0; color:#334155;">The easiest high-confidence recommendation for first-time visitors. Riverside walks, restaurants, and city views all in one place.</p>
+            </div>
+          </article>
+          <article class="card place-card">
+            <div class="place-badge">03</div>
+            <div>
+              <h3>QAGOMA</h3>
+              <div class="place-meta">
+                <span class="tag">20–25 min drive</span>
+                <span class="tag">Arts &amp; culture</span>
+              </div>
+              <p style="margin:0; color:#334155;">A strong indoor option that pairs perfectly with South Bank.</p>
+            </div>
+          </article>
+          <article class="card place-card">
+            <div class="place-badge">04</div>
+            <div>
+              <h3>Howard Smith Wharves</h3>
+              <div class="place-meta">
+                <span class="tag">25–30 min drive</span>
+                <span class="tag">Dining &amp; views</span>
+              </div>
+              <p style="margin:0; color:#334155;">Great for dinner, drinks, and Story Bridge views, especially in the evening.</p>
+            </div>
+          </article>
+          <article class="card place-card">
+            <div class="place-badge">05</div>
+            <div>
+              <h3>Kangaroo Point Cliffs</h3>
+              <div class="place-meta">
+                <span class="tag">20–25 min drive</span>
+                <span class="tag">Sunset spot</span>
+              </div>
+              <p style="margin:0; color:#334155;">A classic skyline lookout. If they only do one sunset stop, this is the clean answer.</p>
+            </div>
+          </article>
+          <article class="card place-card">
+            <div class="place-badge">06</div>
+            <div>
+              <h3>Mt Coot-tha Lookout</h3>
+              <div class="place-meta">
+                <span class="tag">25–30 min drive</span>
+                <span class="tag">City panorama</span>
+              </div>
+              <p style="margin:0; color:#334155;">One of the best panoramic city viewpoints in Brisbane. Ideal if guests have a car.</p>
+            </div>
+          </article>
+          <article class="card place-card">
+            <div class="place-badge">07</div>
+            <div>
+              <h3>Brisbane City Hall</h3>
+              <div class="place-meta">
+                <span class="tag">25–30 min drive</span>
+                <span class="tag">City landmark</span>
+              </div>
+              <p style="margin:0; color:#334155;">An easy stop while exploring the CBD and Queen Street Mall.</p>
+            </div>
+          </article>
+          <article class="card place-card">
+            <div class="place-badge">08</div>
+            <div>
+              <h3>Story Bridge Adventure Climb</h3>
+              <div class="place-meta">
+                <span class="tag">25–30 min drive</span>
+                <span class="tag">Signature experience</span>
+              </div>
+              <p style="margin:0; color:#334155;">A strong pick for visitors who want a proper Brisbane-only experience.</p>
+            </div>
+          </article>
+          <article class="card place-card">
+            <div class="place-badge">09</div>
+            <div>
+              <h3>Lone Pine Koala Sanctuary</h3>
+              <div class="place-meta">
+                <span class="tag">25–35 min drive</span>
+                <span class="tag">Family friendly</span>
+              </div>
+              <p style="margin:0; color:#334155;">A reliable choice for guests who want koalas, kangaroos, and classic Australian wildlife.</p>
+            </div>
+          </article>
+          <article class="card place-card">
+            <div class="place-badge">10</div>
+            <div>
+              <h3>Eat Street Northshore</h3>
+              <div class="place-meta">
+                <span class="tag">30–35 min drive</span>
+                <span class="tag">Evening option</span>
+              </div>
+              <p style="margin:0; color:#334155;">Good for a lively night out with street food, lights, and market-style energy.</p>
+            </div>
+          </article>
+          <article class="card place-card">
+            <div class="place-badge">11</div>
+            <div>
+              <h3>Bluey’s World</h3>
+              <div class="place-meta">
+                <span class="tag">Popular recent attraction</span>
+                <span class="tag">Family / kids</span>
+              </div>
+              <p style="margin:0; color:#334155;">A fun option for families or Bluey fans. Booking ahead is the smart move.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="food">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Restaurant recommendations by cuisine</h2>
+            <p>Organised so guests can skim quickly instead of scrolling through a messy list.</p>
+          </div>
+        </div>
+        <div class="food-grid">
+          <article class="food-card">
+            <h3>Chinese</h3>
+            <ul class="clean">
+              <li><strong>Donna Chang</strong> (CBD) — stylish setting for a nicer dinner.</li>
+              <li><strong>Landmark Restaurant</strong> (Sunnybank) — classic yum cha / Cantonese choice.</li>
+              <li><strong>Haidilao Hot Pot</strong> (Sunnybank) — reliable hot pot option.</li>
+              <li><strong>Sunnybank / Market Square area</strong> — best overall if guests want variety.</li>
+            </ul>
+          </article>
+          <article class="food-card">
+            <h3>Japanese</h3>
+            <ul class="clean">
+              <li><strong>Komeyui</strong> (Spring Hill) — one of Brisbane’s best-known Japanese dining spots.</li>
+              <li><strong>hôntô</strong> (Fortitude Valley) — stylish dinner option.</li>
+              <li><strong>Sono</strong> (Portside) — polished and more formal.</li>
+              <li><strong>Hosokawa</strong> (Sunnybank) — convenient for guests near Eight Mile Plains.</li>
+              <li><strong>Yoko Dining</strong> (Howard Smith Wharves) — easy to pair with river views.</li>
+            </ul>
+          </article>
+          <article class="food-card">
+            <h3>Korean</h3>
+            <ul class="clean">
+              <li><strong>Hanwoori</strong> (Sunnybank) — strong southside favourite.</li>
+              <li><strong>Daega Korean BBQ</strong> (Sunnybank) — good for groups.</li>
+              <li><strong>Momo Chicken</strong> (Sunnybank) — easy casual pick.</li>
+              <li><strong>Korilla BBQ</strong> (CBD) — solid city option.</li>
+              <li><strong>Maru</strong> (CBD) — another popular city choice.</li>
+            </ul>
+          </article>
+          <article class="food-card">
+            <h3>Italian</h3>
+            <ul class="clean">
+              <li><strong>1889 Enoteca</strong> (Woolloongabba) — classic Brisbane Italian.</li>
+              <li><strong>Beccofino</strong> (Teneriffe) — reliable pizza and pasta.</li>
+              <li><strong>Julius Pizzeria</strong> (South Brisbane) — easy with a South Bank visit.</li>
+              <li><strong>Ciao Papi</strong> (Howard Smith Wharves) — relaxed riverside option.</li>
+              <li><strong>OTTO Ristorante</strong> — better for special occasions.</li>
+            </ul>
+          </article>
+          <article class="food-card">
+            <h3>Modern Australian</h3>
+            <ul class="clean">
+              <li><strong>Agnes</strong> (Fortitude Valley) — destination restaurant.</li>
+              <li><strong>Rogue Bistro</strong> (Newstead) — food-focused choice.</li>
+              <li><strong>E’cco Bistro</strong> (Newstead) — reliable and polished.</li>
+              <li><strong>ESSA</strong> (Fortitude Valley) — refined special dinner option.</li>
+            </ul>
+          </article>
+          <article class="food-card">
+            <h3>Coffee / Brunch</h3>
+            <ul class="clean">
+              <li><strong>Morning After</strong> (West End) — one of the most popular brunch spots.</li>
+              <li><strong>Industry Beans</strong> (Newstead) — strong coffee option.</li>
+              <li><strong>No Name Lane</strong> (CBD) — easy city breakfast stop.</li>
+              <li><strong>Extraction Artisan Coffee</strong> (Slacks Creek) — convenient closer option.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="guest-notes">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Notes for guests</h2>
+            <p>The goal is simple: reduce bad decisions, wasted time, and unnecessary back-and-forth.</p>
+          </div>
+        </div>
+        <div class="grid cards-2">
+          <article class="card">
+            <h3>Practical summary</h3>
+            <ul class="clean">
+              <li>The easiest nearby food area is <strong>Sunnybank / Market Square</strong>.</li>
+              <li>The best first sightseeing stops are <strong>South Bank, QAGOMA, Howard Smith Wharves, Kangaroo Point, and Mt Coot-tha</strong>.</li>
+              <li>For families, <strong>Lone Pine Koala Sanctuary</strong> and <strong>Bluey’s World</strong> are the strongest picks.</li>
+              <li>The nearest major public transport hub is <strong>Eight Mile Plains Bus Station</strong>.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Smart reminders</h3>
+            <ul class="clean">
+              <li>Book ahead for popular restaurants and ticketed attractions.</li>
+              <li>Allow extra time for traffic and parking when driving into the city.</li>
+              <li>For South Bank and the CBD, public transport is often easier than parking.</li>
+              <li>For evening dining, rideshare is often the lowest-friction option.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta">
+        <h2 style="font-size:1.4rem; letter-spacing:-0.02em;">Deployment note</h2>
+        <p>
+          Upload this file to your GitHub repository as <strong>index.html</strong>, then enable <strong>GitHub Pages</strong>. Once published, Airbnb guests can open it like a normal web page with a single link.
+        </p>
+      </section>
+
+      <p class="footer">
+        This redesigned page is based on the content from your original Brisbane guest guide HTML file. fileciteturn0file0
+      </p>
+    </div>
+  </main>
+</body>
+</html>
