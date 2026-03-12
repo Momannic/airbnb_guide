@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stay Guide | 110 Holmead Road</title>
+<style>
+  :root {
+    --bg:#f3f1ee; --card:#ffffff; --text:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+    --accent:#7a6853; --shadow:0 10px 30px rgba(0,0,0,.06); --radius:24px; --max:1080px;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:Inter, Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  img { display:block; max-width:100%; }
+  .topbar {
+    position:sticky; top:0; z-index:100;
+    background:rgba(243,241,238,.96); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width:var(--max); margin:0 auto; padding:14px 16px;
+    display:flex; gap:14px; align-items:center; justify-content:space-between;
+  }
+  .brand { font-weight:800; font-size:1.05rem; white-space:nowrap; }
+  .nav { display:flex; gap:10px; overflow:auto; padding-bottom:2px; 
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      white-space: nowrap;
+      gap: 10px;
+      padding-bottom: 2px;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a { flex: 0 0 auto; }
+    
+  .nav a {
+    white-space:nowrap; text-decoration:none; color:var(--text); padding:10px 14px;
+    border:1px solid var(--line); border-radius:999px; background:#fff; font-weight:700; font-size:.95rem;
+  }
+  .wrap { max-width:var(--max); margin:0 auto; padding:18px 16px 48px; }
+  .hero {
+    position:relative; min-height:62svh; border-radius:32px; overflow:hidden;
+    box-shadow:var(--shadow); display:flex; align-items:end;
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(0,0,0,.52));
+  }
+  .hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hero-content { position:relative; z-index:1; padding:28px; color:#fff; max-width:760px; }
+  .eyebrow { letter-spacing:.12em; text-transform:uppercase; font-weight:800; font-size:.85rem; opacity:.95; }
+  h1 { margin:.35em 0 .2em; font-size:clamp(2rem, 6vw, 3.8rem); line-height:1.04; }
+  .subtitle { font-size:clamp(1rem, 2vw, 1.2rem); max-width:52ch; color:rgba(255,255,255,.92); }
+  .meta { display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
+  .pill { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); border-radius:999px; padding:10px 14px; font-weight:700; }
+  section { scroll-margin-top:84px; margin-top:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px; }
+  h2 { margin:0 0 12px; font-size:1.65rem; }
+  h3 { margin:18px 0 8px; font-size:1.05rem; }
+  p { margin:8px 0; }
+  .lead { color:var(--muted); margin-top:-2px; }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+  .stack { display:grid; gap:16px; }
+  .figure img { width:100%; border-radius:20px; display:block; }
+  .figure figcaption { margin-top:8px; color:var(--muted); font-size:.95rem; }
+  .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .info-box { background:#faf9f7; border:1px solid var(--line); border-radius:18px; padding:18px; }
+  .info-box .k { color:var(--muted); font-weight:700; margin-bottom:6px; }
+  .info-box .v { font-size:1.18rem; font-weight:800; word-break:break-word; }
+  .notice { background:#fff8ef; border:1px solid #ecd8b7; border-radius:18px; padding:16px; }
+  .notice strong { color:#7c2d12; }
+  .rules { margin:0; padding-left:18px; }
+  .mini { font-size:.95rem; color:var(--muted); }
+  .map-wrap iframe { width:100%; min-height:360px; border:0; border-radius:20px; }
+  .footer-note { text-align:center; color:var(--muted); font-size:.95rem; padding:22px 0 6px; }
+  @media (max-width: 820px) {
+    .topbar-inner { flex-direction:column; align-items:flex-start; }
+    .grid-2, .info-grid { grid-template-columns:1fr; }
+    .hero { min-height:52svh; }
+    .hero-content { padding:22px; }
+  }
+
+    @media (max-width: 768px) {
+      .topbar-inner { display:block !important; }
+      .nav { margin-top: 10px; justify-content: flex-start !important; width: 100%; }
+      .nav a { font-size: .95rem; padding: 10px 18px; }
+    }
+
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Stay Guide</div>
+      <nav class="nav">
+        <a href="#arrival">Arrival</a>
+        <a href="#gate">Front Gate</a>
+        <a href="#room-key">Room Key</a>
+        <a href="#wifi">WiFi</a>
+        <a href="#house-guide">House Guide</a>
+        <a href="#checkout">Check-out</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="cover">
+      <div class="hero">
+        <img src="assets/cover-house.jpg" alt="Property exterior">
+        <div class="hero-content">
+          <div class="eyebrow">Welcome</div>
+          <h1>Welcome to your stay.</h1>
+          <p class="subtitle">Here is your thoughtful check-in and check-out guide. Please follow the steps below in order.</p>
+          <div class="meta">
+            <div class="pill">Check-in from 3:00 PM</div>
+            <div class="pill">Check-out by 10:00 AM</div>
+            <div class="pill">110 Holmead Road, Eight Mile Plains QLD 4113</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="arrival">
+      <div class="card stack">
+        <div>
+          <h2>Arrival</h2>
+          <p class="lead">Please arrive at the correct property first, then follow the front gate instructions below.</p>
+        </div>
+        <div class="grid-2">
+          <figure class="figure">
+            <img src="assets/arrival-house.jpg" alt="Exterior of the property">
+            <figcaption>The property exterior at 110 Holmead Road.</figcaption>
+          </figure>
+          <div class="stack">
+            <div class="info-box">
+              <div class="k">Address</div>
+              <div class="v">110 Holmead Road, Eight Mile Plains QLD 4113</div>
+            </div>
+            <div class="map-wrap">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9689.146821861132!2d153.09849297655214!3d-27.571112376261055!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b9144ac2529d9e1%3A0xd50e821f6fe21961!2s110%20Holmead%20Rd%2C%20Eight%20Mile%20Plains%20QLD%204113!5e1!3m2!1sen!2sau!4v1773275421524!5m2!1sen!2sau" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gate">
+      <div class="card stack">
+        <div>
+          <h2>Front Gate Code</h2>
+          <p>You’ll see a gate with a keypad lock installed. Enter the code <strong>C0208775</strong> on the keypad to open the gate.</p>
+        </div>
+        <div class="grid-2">
+          <figure class="figure">
+            <img src="assets/front-gate-overview.png" alt="Front gate with keypad lock">
+            <figcaption>This is the front gate you need to open.</figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="assets/front-gate-keypad.png" alt="Keypad close-up">
+            <figcaption>Enter the code on this keypad.</figcaption>
+          </figure>
+        </div>
+        <div class="notice">
+          <strong>Important:</strong> This gate lock is manual. After entering the code, the gate does not unlock by itself.
+          Please turn the upper handle to the left, then press and hold the black latch below at the same time to open the gate.
+          When closing the gate, please turn the upper lock back to its original position to lock it again.
+        </div>
+        <figure class="figure">
+          <img src="assets/front-gate-lock-instructions.jpg" alt="Special manual front gate lock instructions">
+          <figcaption>Please follow this manual unlocking and locking method carefully.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="room-key">
+      <div class="card stack">
+        <div>
+          <h2>Room Key</h2>
+          <p>Follow the arrows to reach the room entrance. You’ll see a black board — the keys are located there.</p>
+        </div>
+        <div class="grid-2">
+          <figure class="figure">
+            <img src="assets/room-key-path.png" alt="Path to the room entrance">
+            <figcaption>Follow the arrows toward the room entrance.</figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="assets/room-key-board.png" alt="Black board where the keys are kept">
+            <figcaption>The room keys are on the black board shown here.</figcaption>
+          </figure>
+        </div>
+        <div class="notice">
+          <strong>Please note:</strong> Only the <strong>left glass door</strong> and the <strong>left flyscreen door</strong> can be opened and closed with the key.
+          The <strong>right-side glass door</strong> and the <strong>right-side flyscreen door</strong> connected to the sunroom should remain closed.
+        </div>
+      </div>
+    </section>
+
+    <section id="wifi">
+      <div class="card">
+        <h2>WiFi</h2>
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="k">WiFi Name</div>
+            <div class="v">Optus_C2EB69</div>
+          </div>
+          <div class="info-box">
+            <div class="k">WiFi Password</div>
+            <div class="v">mousy49654gq</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="house-guide">
+      <div class="card stack">
+        <div>
+          <h2>House Guide</h2>
+          <p class="lead">Please read the following house information during your stay.</p>
+        </div>
+        <div>
+          <h3>House Rules</h3>
+          <ul class="rules">
+            <li>Please keep noise to a minimum after 10:00 PM.</li>
+            <li>No parties or events are allowed on the property.</li>
+            <li>No smoking inside the property.</li>
+            <li>If you bring a pet, please clean up after your pet, including any waste.</li>
+            <li>Please switch off electrical appliances when leaving the property.</li>
+            <li>Kindly observe the stated check-in and check-out times.</li>
+            <li>Please dispose of rubbish properly in the designated bins.</li>
+          </ul>
+          <p class="mini">Thank you for your understanding and cooperation.</p>
+        </div>
+        <div class="grid-2">
+          <div class="info-box">
+            <h3>Parking</h3>
+            <p>No private parking is available. Free street parking is available nearby. Please park considerately and do not block driveways.</p>
+          </div>
+          <div class="info-box">
+            <h3>Shower</h3>
+            <p>In the shower room: <strong>left tap = hot water</strong>, <strong>right tap = cold water</strong>.</p>
+            <p class="mini">The washing machine is inside the shower room.</p>
+          </div>
+          <div class="info-box">
+            <h3>Rubbish & Recycling</h3>
+            <p>Please place rubbish in the designated bins next to the garage.</p>
+          </div>
+          <div class="info-box">
+            <h3>Need help?</h3>
+            <p>If you need anything during your stay, please contact us through Airbnb.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checkout">
+      <div class="card stack">
+        <div>
+          <h2>Check-out</h2>
+          <p>Please check out by <strong>10:00 AM</strong>.</p>
+        </div>
+        <div class="grid-2">
+          <div class="info-box">
+            <h3>Before you leave</h3>
+            <ul class="rules">
+              <li>Turn off lights, air conditioning, and electrical appliances.</li>
+              <li>Close and lock doors and windows.</li>
+              <li>Take your belongings with you.</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h3>Cleaning reminder</h3>
+            <p>Without prior arrangement, cleaners may start <strong>after 10:00 AM</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">We hope you have a comfortable and enjoyable stay.</div>
+  </main>
+</body>
+</html>
